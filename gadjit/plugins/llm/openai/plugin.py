@@ -56,7 +56,7 @@ class OpenAIPlugin(BaseGadjitLLMPlugin):
 
         try:
             result = response.json()
-        except JSONDecodeError as e:
+        except requests.exceptions.JSONDecodeError as e:
             logging.exception(
                 f"The following content caused the JSONDecodeError: {response.content}"
             )
